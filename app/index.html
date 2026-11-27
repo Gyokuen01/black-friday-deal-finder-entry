@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealBeacon — Real Black Friday deals, checked 27 Nov 2026</title>
+<meta name="description" content="DealBeacon lists real Black Friday 2026 deals, each checked at its store on 27 Nov 2026, with an honest verdict on whether it is really a deal.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">&#9670;</span>
+    <div>
+      <h1>DealBeacon</h1>
+      <p class="tagline">Real Black Friday deals, checked today — not last week&rsquo;s prices.</p>
+    </div>
+  </div>
+  <p class="checked-note">Every price below was checked on <strong>27 Nov 2026</strong> (WIB), at the store itself or in a deals source that names the store. Prices move fast on Black Friday — confirm the price at the store before you buy.</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Find deals">
+    <label class="field search-field">Search
+      <input id="search" type="search" placeholder="Try &ldquo;AirPods&rdquo;, &ldquo;TV&rdquo;, &ldquo;laptop&rdquo;&hellip;" autocomplete="off">
+    </label>
+    <label class="field">Category
+      <select id="category">
+        <option value="">All categories</option>
+      </select>
+    </label>
+    <label class="field">Store
+      <select id="store">
+        <option value="">All stores</option>
+      </select>
+    </label>
+    <label class="field">Min. discount
+      <select id="minDiscount">
+        <option value="0">Any discount</option>
+        <option value="20">20% or more</option>
+        <option value="30">30% or more</option>
+        <option value="40">40% or more</option>
+        <option value="50">50% or more</option>
+      </select>
+    </label>
+    <label class="field">Verdict
+      <select id="verdict">
+        <option value="">Any verdict</option>
+        <option value="NEW LOW">New low</option>
+        <option value="STRONG DEAL">Strong deal</option>
+        <option value="ROUTINE">Routine</option>
+        <option value="INFLATED">Inflated</option>
+      </select>
+    </label>
+    <label class="field">Sort by
+      <select id="sort">
+        <option value="discount">Biggest discount</option>
+        <option value="savings">Biggest saving ($)</option>
+        <option value="priceAsc">Lowest price</option>
+        <option value="priceDesc">Highest price</option>
+        <option value="verdict">Best verdict first</option>
+      </select>
+    </label>
+  </section>
+
+  <p class="stats" id="stats" aria-live="polite"></p>
+
+  <section id="compare" class="compare" aria-label="Same product, compared across stores"></section>
+
+  <section id="detail" class="detail" hidden></section>
+
+  <section id="grid" class="grid" aria-label="Deals"></section>
+  <p id="empty" class="empty" hidden>No deals match those filters. Try clearing the search or a filter.</p>
+</main>
+
+<footer>
+  <h2>How DealBeacon checks a deal</h2>
+  <p>Each deal lists the store, a link to the product at that store, the sale price, the usual price, the discount, when the price was checked, and where it was read. The verdict on each deal is an honest read of the evidence: <strong>NEW LOW</strong> means the lowest price any source has tracked for it; <strong>STRONG DEAL</strong> means a deep cut or a big dollar saving on a real price; <strong>ROUTINE</strong> means a normal sale price you will likely see again; <strong>INFLATED</strong> means the &ldquo;usual&rdquo; price looks padded. DealBeacon earns nothing from the store links — they go straight to the store.</p>
+  <p class="fineprint">DealBeacon is an independent deal finder built for Black Friday 2026. It is not affiliated with Amazon, Best Buy, Walmart, Dell, Woot, Target, or any brand named here. Product names and store names belong to their owners.</p>
+</footer>
+
+<script type="module" src="./boot.js"></script>
+</body>
+</html>

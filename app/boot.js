@@ -71,7 +71,7 @@ function compareGroupFor(deal) {
   );
 }
 
-function showDetail(id) {
+function showDetail(id, scroll) {
   const deal = DEALS.find((candidate) => candidate.id === id);
   if (!deal) {
     return;
@@ -85,7 +85,12 @@ function showDetail(id) {
   grid.hidden = true;
   compareSection.hidden = true;
   emptyNote.hidden = true;
-  detailSection.scrollIntoView();
+  // A shopper who clicks a card is taken to the detail view. A detail
+  // opened straight from a link stays where it is, so the page top still
+  // shows the header and the controls.
+  if (scroll) {
+    window.scrollTo(0, detailSection.offsetTop - 12);
+  }
 }
 
 function hideDetail() {
@@ -130,7 +135,7 @@ for (const control of [
 
 window.addEventListener("hashchange", () => {
   if (location.hash.startsWith("#deal-")) {
-    showDetail(location.hash.slice("#deal-".length));
+    showDetail(location.hash.slice("#deal-".length), true);
   } else if (!detailSection.hidden) {
     hideDetail();
   }
@@ -150,5 +155,5 @@ renderCompare(COMPARE, compareSection);
 render();
 
 if (location.hash.startsWith("#deal-")) {
-  showDetail(location.hash.slice("#deal-".length));
+  showDetail(location.hash.slice("#deal-".length), false);
 }
